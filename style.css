@@ -1,0 +1,594 @@
+/* =========================
+   Global / Theme Variables
+   ========================= */
+:root{
+  --pink-bg:#ffd1dc;
+  --card:#fff7fb;
+  --border:#ff7fa9;
+  --accent:#ff4f89;
+  --accent-dark:#ff2e71;
+  --text:#d84b92;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ scroll-behavior:smooth }
+body{ font-family:system-ui, Segoe UI, Arial, sans-serif; color:#111 }
+
+/* =========================
+   Backgrounds
+   ========================= */
+.pink-bg{
+  /* خلفية وردي ناعمة */
+  min-height:100vh;
+  background:#7b1c33;
+}
+
+/* =========================
+   Centering Helpers
+   ========================= */
+.wrap-center{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+/* =========================
+   Login Card
+   ========================= */
+.login-wrap{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.login-card{
+  width:min(380px,92%);
+  background:var(--card);
+  border-radius:26px;
+  padding:26px 22px;
+  text-align:center;
+  border:1px solid #ffd3e2;
+  box-shadow:0 24px 40px rgba(0,0,0,.12);
+}
+
+.title-en{ font-size:28px; font-weight:800; color:var(--text) }
+.title-unlock{ font-size:18px; color:var(--accent); margin:4px 0 10px }
+
+/* Photo in login (your avatar) */
+.my-photo{
+  width:90px; height:90px; object-fit:cover;
+  border-radius:50%; margin:0 auto 10px;
+  border:3px solid var(--border);
+  box-shadow:0 5px 14px rgba(0,0,0,.18);
+  display:block;
+}
+.my-caption{
+  font-size:18px; font-weight:700; color:#e14486;
+  margin:-4px 0 14px; text-align:center;
+}
+
+/* Password input + eye button (inline SVG) */
+.input-group{ position:relative; display:block; margin-top:14px }
+.input-group input{
+  width:100%; padding:14px 52px 14px 14px; font-size:16px;
+  background:#fff; border:2px solid var(--border); border-radius:16px; outline:none;
+}
+.eye-btn{
+  position:absolute; top:50%; right:10px; transform:translateY(-50%);
+  width:36px; height:36px; display:grid; place-items:center;
+  background:#fff; border:none; border-radius:999px; cursor:pointer; color:#e11d48;
+}
+.eye{ width:22px; height:22px; display:none }
+.eye-btn[data-state="hidden"] .eye-show{ display:block }
+.eye-btn[data-state="visible"] .eye-hide{ display:block }
+
+/* Login CTA */
+.login-btn{
+  width:100%; padding:14px; margin-top:18px;
+  background:linear-gradient(180deg, var(--accent), #ff3d84);
+  color:#fff; border:none; border-radius:18px; font-size:18px; font-weight:700;
+  box-shadow:0 14px 26px rgba(255,64,136,.28);
+  cursor:pointer;
+}
+.error{ min-height:20px; margin-top:8px; color:#e11d48; font-size:15px }
+
+/* =========================
+   Generic Love Card (home / message)
+   ========================= */
+.love-card{
+  width:min(720px,92%);
+  background:var(--card);
+  border-radius:28px;
+  box-shadow:0 8px 28px rgba(0,0,0,.12);
+  padding:28px 22px;
+  text-align:center;
+  border:1px solid #ffd3e2;
+}
+.love-title{ color:#e14486; font-weight:800; font-size:34px; margin-bottom:14px }
+.love-text{ color:#b44e7e; line-height:1.9; font-size:17px }
+.love-text p{ margin:4px 0 }
+.love-cta{ margin:16px 0 18px; color:#e14486; font-weight:800; font-size:18px }
+
+/* Primary pink buttons */
+.btn-journey,
+.btn-next-love{
+  display:inline-block;
+  background:linear-gradient(180deg,#ff5b9a,#e83e80);
+  color:#fff; text-decoration:none;
+  padding:12px 26px; border-radius:22px;
+  font-weight:800; font-size:18px;
+  border:2px solid var(--border);
+  box-shadow:0 10px 22px rgba(232,62,128,.28);
+  transition:.15s ease-in-out;
+}
+.btn-journey:hover,
+.btn-next-love:hover{ transform:translateY(-1px); filter:brightness(1.02) }
+.back-btn{
+  margin-top:25px; text-decoration:none; background:#ff4f89; color:#fff;
+  padding:10px 20px; border-radius:14px; font-size:17px; font-weight:700;
+}
+
+/* =========================
+   "Areej" Animated Text
+   ========================= */
+.areej-animated{
+  display:inline-block;
+  background:linear-gradient(90deg,#ff4f89,#ffadbc,#ff4f89);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  font-weight:900; padding-inline:.25em; white-space:nowrap;
+  animation:areejShine 3s linear infinite, areejFloat 3s ease-in-out infinite;
+}
+@keyframes areejShine{ 0%{filter:hue-rotate(0)} 100%{filter:hue-rotate(360deg)} }
+@keyframes areejFloat{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+
+/* =========================
+   Memories (vertical list)
+   ========================= */
+.memory-wrap{
+  min-height:100vh;
+  display:grid;
+  place-items:start center;
+  padding:24px 16px;
+  text-align:center;
+}
+.memory-title{ font-size:32px; font-weight:800; color:#e14486; margin-bottom:8px }
+.memory-sub{ font-size:18px; color:#b44e7e; margin-bottom:22px }
+
+.memory-list{
+  width: 100%;
+  max-width: 750px;      /* ← حد أقصى لعرض الكروت */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 0 18px;
+}
+
+
+.memory-item{
+  display: flex !important;
+  flex-direction: column !important; /* ← يخليهم فوق بعض */
+  align-items: center !important;     /* ← يوسط الصورة والكلام */
+  text-align: center !important;      /* ← الكلام يجي تحت ومتعادل */
+}
+
+
+.has-anim .memory-item{ opacity:0 }
+.has-anim .memory-item.in-view{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.memory-item img{
+  width: 100%;
+  max-width: 330px;       /* ← حجم صغير على الكمبيوتر */
+  margin: 0 auto 12px;
+  display: block;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+
+.memory-item p{
+  font-size: 22px;
+  font-weight: 700;
+  color: #e14486;
+  margin-top: 14px;      /* ← مسافة بين الصورة والكلام */
+  line-height: 1.8;
+}
+
+
+
+
+/* Videos (vertical 9:16) */
+.mem-video{
+  width: 100%;
+  max-width: 330px;       /* ← حجم صغير على الكمبيوتر */
+  margin: 0 auto 12px;
+  display: block;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+
+
+
+
+
+/* After-memories CTA */
+.after-memories{ margin-top:30px; text-align:center }
+.important-msg{ color:#e14486; font-size:20px; font-weight:800; margin-bottom:15px }
+
+/* =========================
+   Floating Hearts (message page)
+   ========================= */
+.hearts-container{
+  position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:1;
+}
+.floating-heart{
+  position:absolute; background:rgba(255,100,150,.9);
+  /* شكل قلب بسيط */
+  clip-path:path("M24 4C18 -4 4 -4 4 12c0 12 20 24 20 24s20 -12 20 -24C44 -4 30 -4 24 4z");
+  animation:floatUp linear forwards; opacity:.85;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(100vh) scale(.7); opacity:.85 }
+  100%{ transform:translateY(-10vh) scale(1.1); opacity:0 }
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width:600px){
+  .love-title{ font-size:28px }
+  .btn-journey, .btn-next-love{ font-size:16px; padding:11px 22px }
+  .memory-title{ font-size:28px }
+}
+/* اضبط عرض الجاليري نفسه */
+.memory-list{
+  max-width: 720px !important;   /* جرّب 600 أو 520 لو عايز أصغر */
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* مركز الكارد */
+.memory-item{
+  display: flex;
+  justify-content: center;
+}
+
+/* قل للصورة والفيديو "بلاش تاخدوا الشاشة كلها" */
+.memory-item :is(img, video){
+  max-width: 600px !important;   /* المقاس الفعلي */
+  width: 100%;
+  height: auto !important;
+  border-radius: 14px;
+  display: block;
+  margin: 0 auto 10px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+}
+@media (max-width: 600px){
+  .memory-item img,
+  .mem-video{
+    max-width: 95%;          /* ← تملأ الشاشة بشكل جميل */
+    border-radius: 14px;
+  }
+
+  .memory-item p{
+    font-size: 20px;         /* ← يكبّر الكلام على الموبايل */
+    line-height: 1.8;
+  }
+}
+/* —— تصغير منظم داخل الصفحة —— */
+.memory-item{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  text-align:center !important;
+  margin-bottom:40px;
+}
+
+.memory-item img,
+.mem-video{
+  width:100%;
+  max-width:330px;              /* ← حجم صغير شيك على الديسكتوب */
+  margin:0 auto 12px;
+  display:block;
+  border-radius:18px;
+  object-fit:cover;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  background:#000;              /* للفيديو/الصور قبل التحميل */
+}
+
+/* نص الوصف تحت الوسائط */
+.memory-item p{
+  font-size:20px;
+  font-weight:700;
+  color:#e14486;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+/* موبايل: خليه أكبر شوية ومريح للعين */
+@media (max-width: 600px){
+  .memory-item img,
+  .mem-video{
+    max-width:95%;
+    border-radius:14px;
+  }
+  .memory-item p{ font-size:18px }
+}
+
+/* —— لايت بوكس (Fullscreen) —— */
+.lb.hidden{ display:none }
+#lightbox.lb{
+  position:fixed; inset:0; z-index:9999;
+  background:rgba(0,0,0,.85);
+  display:flex; align-items:center; justify-content:center;
+}
+.lb-stage{
+  max-width:96vw; max-height:92vh;
+  display:flex; align-items:center; justify-content:center;
+}
+.lb-stage img, .lb-stage video{
+  max-width:96vw; max-height:92vh;
+  border-radius:12px;
+  display:block;
+  object-fit:contain;      /* ← وضوح كامل بدون قص */
+  background:#000;
+  box-shadow:0 8px 30px rgba(0,0,0,.45);
+}
+
+/* أزرار */
+.lb-btn{
+  position:fixed;
+  top:50%; transform:translateY(-50%);
+  width:48px; height:48px; border-radius:50%;
+  background:#ffffff1a; color:#fff; border:none;
+  display:grid; place-items:center; font-size:28px; cursor:pointer;
+  user-select:none;
+}
+.lb-prev{ left:16px }
+.lb-next{ right:16px }
+.lb-close{
+  top:16px; right:16px; transform:none;
+  width:44px; height:44px; font-size:24px;
+}
+
+@media (max-width:600px){
+  .lb-btn{ width:44px; height:44px; font-size:24px }
+}
+
+/* لما اللايت بوكس يفتح نمنع سكرول الصفحة */
+body.noscroll{ overflow:hidden }
+/* اخلي كل الحاويات شفافة عشان الخلفية اللي على body تبان */
+.pink-bg,
+.login-wrap,
+.wrap-center,
+.memory-wrap {
+  background: transparent !important;
+}
+
+/* الكروت بس هي اللي تبقى فاتحة */
+.login-card,
+.love-card {
+  background: rgba(255,255,255,0.9) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* لو فيه أي قاعدة عامة مديّة لون أبيض للعناصر (احتياطي) */
+body * {
+  background-color: transparent;
+}
+/* خلفية index & home – صورة أصغر وواضحة */
+/* خلفية بينك جريدينت جميلة */
+/* ============  BACKGROUNDS  ============ */
+/* صفحة الدخول / الهوم */
+body.bg-home{
+  background: linear-gradient(135deg,#ff9ecb,#ff78b5,#ff9ecb);
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* صفحة الذكريات */
+body.mem-bg{
+  background: linear-gradient(135deg,#ffb6d9,#ff9ac2,#ff7fb3);
+  background-size: 300% 300%;
+  animation: bgMove 12s ease infinite;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* طبّق الشفافية على الحاويات، وخلي الكروت واضحة */
+.pink-bg,.login-wrap,.wrap-center,.memory-wrap{background:transparent !important;}
+.login-card,.love-card{
+  background: rgba(255,255,255,.92) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  position: relative; z-index: 3;
+}
+
+/* ============  FALLING ITEMS (hearts + Areej)  ============ */
+.falling{
+  position: fixed;
+  top:-10vh;
+  pointer-events:none;
+  opacity:.9;
+  animation: fall linear infinite;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.25));
+  z-index: 1;
+}
+
+@keyframes fall{
+  0%{ transform:translateY(0) rotate(0deg); opacity:1 }
+  100%{ transform:translateY(120vh) rotate(360deg); opacity:.7 }
+}
+/* Home Background */
+body.bg-home{
+  background: linear-gradient(135deg,#ff9ecb,#ff78b5,#ff9ecb);
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Memories Background */
+body.mem-bg{
+  background: linear-gradient(135deg,#ffb6d9,#ff9ac2,#ff7fb3);
+  background-size: 300% 300%;
+  animation: bgmove 12s ease infinite;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+@keyframes bgmove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* =====================================================
+   Glitter Text (Areej Effect)
+   ===================================================== */
+
+.glitter {
+    font-weight: 700;
+    color: #ff3f8e; /* fallback */
+    display: inline-block;
+    animation: glitter 2s linear infinite;
+}
+
+/* Chrome – Edge – Safari */
+@supports (-webkit-background-clip: text) {
+    .glitter {
+        background: linear-gradient(90deg, #ff3f8e, #ff89c2, #ff3f8e);
+           -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+@keyframes glitter {
+    0%   { filter: brightness(.85); }
+    50%  { filter: brightness(1.5); }
+    100% { filter: brightness(.85); }
+}
+
+/* FORCE pink backgrounds */
+html body.bg-home{
+  background: linear-gradient(135deg,#ff9ecb,#ff78b5,#ff9ecb) !important;
+  background-image: linear-gradient(135deg,#ff9ecb,#ff78b5,#ff9ecb) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  min-height: 100vh;
+}
+
+html body.mem-bg{
+  background: linear-gradient(135deg,#ffb6d9,#ff9ac2,#ff7fb3) !important;
+  background-image: linear-gradient(135deg,#ffb6d9,#ff9ac2,#ff7fb3) !important;
+  background-repeat: no-repeat !important;
+  background-size: 300% 300% !important;
+  animation: bgmove 12s ease infinite;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* اختياري: لو كان فيه صورة قديمة لاصقة */
+html body.bg-home, html body.mem-bg{
+  background-color: transparent !important;
+}
+@keyframes bgmove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+/* Glitter fallback + webkit */
+.glitter{
+  font-weight:700;
+  display:inline-block;
+  color:#ff3f8e;                /* fallback يظهر النص أكيد */
+  animation: glitter 2s linear infinite;
+  position: relative;
+  z-index: 5;
+}
+@supports (-webkit-background-clip: text){
+  .glitter{
+    background: linear-gradient(90deg,#ff3f8e,#ff89c2,#ff3f8e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+@keyframes glitter{
+  0%{filter:brightness(.85)}
+  50%{filter:brightness(1.5)}
+  100%{filter:brightness(.85)}
+}
+/* ==== HOME PINK BG ==== */
+html body.bg-home{
+  background: linear-gradient(135deg,#ff9ecb,#ff78b5,#ff9ecb) !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+/* ==== MESSAGE PAGE PINK BG ==== */
+body.msg-bg {
+  background: linear-gradient(135deg, #ff9ecb, #ff8ac2, #ffb6d9) !important;
+  background-size: cover !important;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+/* كلمات "انا اسف" المتناثرة */
+.sorry-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* عشان ميبطلش الضغط على الأزرار */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sorry {
+  position: absolute;
+  color: #ff3f8e;
+  font-size: 24px;
+  font-weight: bold;
+  opacity: 0;
+  animation: sorry-fall 6s linear infinite;
+}
+
+/* حركة النزول */
+@keyframes sorry-fall {
+  0% {
+    transform: translateY(-50px) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(20px);
+    opacity: 0;
+  }
+}
+.sorry:nth-child(1) { left: 10%; animation-delay: 0s; }
+.sorry:nth-child(2) { left: 25%; animation-delay: 1s; }
+.sorry:nth-child(3) { left: 40%; animation-delay: 2s; }
+.sorry:nth-child(4) { left: 55%; animation-delay: 1.5s; }
+.sorry:nth-child(5) { left: 70%; animation-delay: 0.5s; }
+.sorry:nth-child(6) { left: 80%; animation-delay: 2.5s; }
+.sorry:nth-child(7) { left: 15%; animation-delay: 3s; }
+.sorry:nth-child(8) { left: 60%; animation-delay: 4s; }

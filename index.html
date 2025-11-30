@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+
+<body class="bg-home" style="
+  background:
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    url('rree.jpg.jpg') center/cover no-repeat;
+  min-height:100vh; background-attachment:fixed;">
+
+<body>
+
+ <body class="pink-bg">
+  <div class="login-wrap">
+    <div class="login-card">
+  <img src="abdallah.jpg.jpg" class="my-photo" alt="My Photo" />
+
+<h2 class="my-caption">مفاتيح قلبك معايا ❤️🔑</h2>
+
+      <h1 class="title-en">Enter Password</h1>
+      <h2 class="title-unlock">Unlock 💖</h2>
+
+      <label class="input-group">
+        <input type="password" id="password" placeholder="Password" aria-label="Password" />
+        <button type="button" id="togglePassword" class="eye-btn" aria-label="Show password" data-state="hidden">
+          <!-- SVG العينين -->
+          <svg class="eye eye-show" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <svg class="eye eye-hide" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </label>
+
+      <button id="loginBtn" class="login-btn" type="button">دخول</button>
+      <p id="error" class="error" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+
+
+      <button id="loginBtn" class="login-btn" type="button">دخول</button>
+      <p id="error" class="error" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

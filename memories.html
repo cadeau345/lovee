@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ذكرياتنا يا أريج</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="pink-bg">
+<body class="mem-bg">
+
+  <main class="memory-wrap">
+    <h1 class="memory-title">
+      ذكرياتنا الحلوة
+      <span class="areej-animated" aria-label="Areej">أريج</span>
+      ❤️
+    </h1>
+ 
+
+    <div class="memory-list">
+      <!-- 1) صورة -->
+      <div class="memory-item" style="--delay:.00s">
+        <img src="ar2.jpg.jpg" alt="Memory 1">
+       <p>كل ملامحك راحة.. وكل ضحكتك أمان.. وكل لحظة معاك بتعلّق في قلبي ❤️✨</p>
+
+      </div>
+
+      <!-- 2) صورة -->
+      <div class="memory-item" style="--delay:.05s">
+        <img src="ar4.jpg.jpg" alt="Memory 2">
+        <p>ضحكتك بتنور الدنيا ✨</p>
+      </div>
+
+      <!-- 3) فيديو -->
+      <div class="memory-item" style="--delay:.10s">
+        <video class="mem-video" controls playsinline preload="metadata" poster="ar3.jpg.jpg">
+          <source src="ar3.mp4.mp4" type="video/mp4">
+        </video>
+        <p>أريج.. وجودك في حياتي أحلى حاجة حصلتلي، وكل صورة لينا بتفكرني إن ربنا بيحبني ♥️</p>
+
+      </div>
+
+      <!-- 4) صورة -->
+      <div class="memory-item" style="--delay:.15s">
+        <img src="ar3.jpg.jpg" alt="Memory 3">
+        <p>أيام حلوة 🥰</p>
+      </div>
+
+      <!-- 5) فيديو -->
+      <div class="memory-item" style="--delay:.20s">
+        <video class="mem-video" controls playsinline preload="metadata" poster="ar2.jpg.jpg">
+          <source src="ar2.mp4.mp4" type="video/mp4">
+        </video>
+      <p>كل ما ببص في الصورة دي، بفتكر قد إيه إنتي أغلى من أي حاجة.. وروحي معلّقة بيكي ♥️</p>
+
+      </div>
+
+      <!-- 6) صورة -->
+      <div class="memory-item" style="--delay:.25s">
+        <img src="ar1.jpg.jpg" alt="Memory 4">
+      <p>نفس الضحكة اللي بترجعلي روحي.. نفس الملامح اللي بدعي تفضل جمبي دايمًا ❤️</p>
+
+      </div>
+
+      <!-- 7) فيديو -->
+      <div class="memory-item" style="--delay:.30s">
+        <video class="mem-video" controls playsinline preload="metadata" poster="ar1.jpg.jpg">
+          <source src="ar.mp4.mp4" type="video/mp4">
+        </video>
+        <p>كل ملامحك راحة.. وكل ضحكتك أمان.. وكل لحظة معاك بتعلّق في قلبي ❤️✨</p>
+      </div>
+    </div>
+
+    <div class="after-memories">
+      <p class="important-msg">✨ في حاجة مهمة يا أريج عايز أقولها لك ✨</p>
+      <a href="message.html" class="btn-next-love">❤️ دوسي هنا ❤️</a>
+    </div>
+
+    <a href="home.html" class="back-btn" style="margin-top:18px;">⬅ رجوع</a>
+  </main>
+
+  <script src="mem-anim.js"></script>
+  
+  <script>
+    if (!sessionStorage.getItem('unlocked')) window.location.href = "index.html";
+  </script>
+<script>
+    const items = ["💗", "💖", "💘", "💕", "❤️", "✨", "🌸", "أريج", "Areej"];
+
+    function createFalling() {
+        const el = document.createElement("div");
+        el.classList.add("falling");
+
+        // اختيار عشوائي
+        const text = items[Math.floor(Math.random() * items.length)];
+        el.innerHTML = text;
+
+        // لو الكلمة "أريج" نعملها Glitter
+        if (text.includes("ريج") || text.includes("Areej")) {
+            el.classList.add("glitter");
+        }
+
+        // مكان
+        el.style.left = Math.random() * 100 + "vw";
+
+        // الحجم
+        el.style.fontSize = (18 + Math.random() * 40) + "px";
+
+        // السرعة
+        el.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+        document.body.appendChild(el);
+
+        // حذف بعد السقوط
+        setTimeout(() => el.remove(), 9000);
+    }
+
+    // معدل التكاثر
+    setInterval(createFalling, 180);
+</script>
+</body>
+</html>
